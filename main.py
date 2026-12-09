@@ -2,11 +2,14 @@
 """Fast exact single-source shortest-path query solver."""
 
 import heapq
+import os
 from pathlib import Path
 
 
 def main():
-    input_files = list(Path("/input").glob("*.in"))
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    input_files = list(Path(input_dir).glob("*.in"))
     if len(input_files) != 1:
         raise RuntimeError("/input must contain exactly one .in file")
     input_path = input_files[0]
@@ -84,7 +87,7 @@ def main():
                     for i in positions:
                         answers[i] = distance
 
-    output_path = Path("/output") / (input_path.stem + ".out")
+    output_path = Path(output_dir) / (input_path.stem + ".out")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(map(str, answers)) + ("\n" if answers else ""), encoding="ascii")
 
